@@ -1,0 +1,4 @@
+interface:
+  display_name: "대화로 서평 쓰기"
+  short_description: "책을 확인하고 대화로 서평을 써서 전체 낭독과 카드뉴스 10장을 만듭니다."
+  default_prompt: "$conversational-review로 제가 읽은 책을 확인하고 한국어로 서평 대화를 시작해 주세요."

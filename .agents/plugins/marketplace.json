@@ -1,0 +1,10 @@
+{
+  "name": "booktalk-review-marketplace",
+  "interface": { "displayName": "북토크 서평 플러그인" },
+  "plugins": [{
+    "name": "booktalk-review",
+    "source": { "source": "local", "path": "./plugins/booktalk" },
+    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+    "category": "Productivity"
+  }]
+}

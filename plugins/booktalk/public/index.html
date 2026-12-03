@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>북토크 · 음성 독서실</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">책</span><span>북토크</span></div>
+    <span class="mast-caption">음성 독서실</span>
+  </header>
+  <main class="layout">
+    <div class="main-column">
+      <section id="setup" class="panel setup">
+        <h1>책 이야기를<br>시작해 볼까요?</h1>
+        <p class="intro">책 소개를 들은 뒤, 오래 남은 감상부터 이야기해 보세요.</p>
+        <form id="lookup">
+          <label for="book-url">인터넷 서점 책 소개 링크</label>
+          <div class="row"><input id="book-url" name="url" type="url" placeholder="https://…" required><button type="submit">책 찾기</button></div>
+        </form>
+        <details id="search-by-name">
+          <summary>저자와 제목으로 서점에서 찾기</summary>
+          <form id="book-search" class="manual">
+            <label>저자 <input name="author" maxlength="200" required></label>
+            <label>책 제목 <input name="title" maxlength="200" required></label>
+            <button type="submit">서점 검색</button>
+          </form>
+        </details>
+        <p id="lookup-status" class="status" role="status" hidden></p>
+        <div id="candidates" class="candidates"></div>
+        <details id="manual">
+          <summary>책 정보 직접 입력</summary>
+          <form id="manual-form" class="manual">
+            <label>제목 <input name="title" maxlength="200" required></label>
+            <label>저자 <input name="author" maxlength="200" required></label>
+            <label>장르 <select name="genre"><option value="unknown">선택 안 함</option><option value="fiction">소설</option><option value="nonfiction">비소설</option></select></label>
+            <label>확인한 책 소개 또는 원문 발췌 <textarea name="description" rows="3" maxlength="2600" placeholder="자료가 없으면 저자와 제목으로 검색합니다."></textarea></label>
+            <button type="submit">이 책으로 계속</button>
+          </form>
+        </details>
+      </section>
+      <section id="discussion" class="panel" hidden>
+        <div class="section-top"><div><p class="eyebrow">음성 북토크</p><h1 id="book-title"></h1><p id="book-author" class="intro"></p></div><button id="new-book" class="quiet" type="button">새 북토크</button></div>
+        <ul id="sources" class="sources" aria-label="책 소개 출처"></ul>
+        <p id="key-note" class="notice" hidden>음성 북토크를 시작하려면 서비스에 OPENAI_API_KEY를 설정하고 다시 실행해 주세요.</p>
+        <div id="transcript" class="transcript" aria-label="북토크 대화" aria-live="polite"></div>
+        <p id="state" class="status" role="status"></p>
+        <div class="controls">
+          <button id="start" type="button">브리핑 듣기</button>
+          <button id="speak" type="button" hidden>말하기</button>
+          <button id="end-turn" type="button" class="recording" hidden>말하기 끝내기</button>
+          <button id="draft" type="button" class="outline" hidden>서평 써줘</button>
+          <button id="retry-turn" type="button" class="outline" hidden>다시 시도</button>
+        </div>
+        <details id="type-turn" hidden><summary>텍스트로 답하기</summary><form id="turn-form" class="row">
+          <label class="sr-only" for="typed">북토크 답변</label><input id="typed" maxlength="5000" required><button type="submit">보내기</button>
+        </form></details>
+        <div class="save-row" id="saving" hidden>
+          <span id="audio-status" role="status"></span>
+          <button id="retry-audio" type="button" class="quiet" hidden>녹음 저장 재시도</button>
+        </div>
+        <section id="review" class="review" hidden>
+          <div class="section-top"><h2>페이스북용 서평</h2><button id="copy" class="outline" type="button">글 복사</button></div>
+          <p id="review-text"></p>
+          <div class="save-row"><span id="review-status" role="status"></span><button id="retry-review" type="button" class="quiet" hidden>서평 저장 재시도</button></div>
+        </section>
+        <details id="handoff">
+          <summary>ChatGPT에서 서평 이어 쓰기</summary>
+          <label for="handoff-notes">가져갈 감상이나 메모</label>
+          <textarea id="handoff-notes" rows="3" maxlength="5000" placeholder="선택 사항"></textarea>
+          <div class="save-row">
+            <button id="prepare-handoff" class="outline" type="button">이어 쓰기 내용 확인</button>
+            <button id="copy-handoff" class="quiet" type="button" hidden>복사</button>
+          </div>
+          <label id="handoff-preview-label" for="handoff-preview" hidden>ChatGPT에 붙여 넣을 내용</label>
+          <textarea id="handoff-preview" rows="8" readonly hidden></textarea>
+          <p id="handoff-status" class="status" role="status"></p>
+        </details>
+      </section>
+    </div>
+    <aside class="panel archive">
+      <h2>책별 기록</h2>
+      <p id="archive-status" role="status" class="status"></p>
+      <div id="library"></div>
+    </aside>
+  </main>
+</body>
+</html>
